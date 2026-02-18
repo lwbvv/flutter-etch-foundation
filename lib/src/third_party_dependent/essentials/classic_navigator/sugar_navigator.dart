@@ -12,6 +12,7 @@ abstract class SugarNavigator {
         required Widget page,
         Duration duration = const Duration(milliseconds: 300),
       }) {
+    Logger.d('Navigator.pushReplacement: ${page.runtimeType}');
     return Navigator.pushReplacement<T, TO>(
       context,
         NoAnimationRoute(
@@ -24,6 +25,7 @@ abstract class SugarNavigator {
     required Widget page,
     Duration duration = const Duration(milliseconds: 300),
   }) {
+    Logger.d('Navigator.pushReplacementFade: ${page.runtimeType}');
     return Navigator.pushReplacement<T, TO>(
       context,
       PageRouteBuilder(
@@ -46,6 +48,7 @@ abstract class SugarNavigator {
     required RoutePredicate predicate,
     Duration duration = const Duration(milliseconds: 300),
   }) {
+    Logger.d('Navigator.pushAndRemoveUntil: ${page.runtimeType}');
     return Navigator.pushAndRemoveUntil<T>(
       context,
       PageRouteBuilder(
@@ -70,6 +73,7 @@ abstract class SugarNavigator {
     bool isAnimation = true,
     bool isRootNavigator = false,
   }) {
+    Logger.d('Navigator.push: ${page.runtimeType}');
     return Navigator.of(context, rootNavigator: isRootNavigator).push<T>(
       isAnimation
           ? CupertinoPageRoute(
@@ -86,6 +90,7 @@ abstract class SugarNavigator {
     required Widget page,
     Duration duration = const Duration(milliseconds: 300),
   }) {
+    Logger.d('Navigator.pushFade: ${page.runtimeType}');
     return Navigator.push<T>(
       context,
       PageRouteBuilder(
@@ -107,6 +112,7 @@ abstract class SugarNavigator {
     required NamedBuilder builder,
     bool isAnimation = true,
   }) {
+    Logger.d('Navigator.pushV2: ${builder.pagePath}');
     final page = builder.build();
 
     return Navigator.push<T>(
@@ -150,10 +156,12 @@ abstract class SugarNavigator {
   }
 
   static void pop<T>(BuildContext context, [T? result]) {
+    Logger.d('Navigator.pop');
     return Navigator.pop(context, result);
   }
 
   static void popUntil(BuildContext context, RoutePredicate predicate) {
+    Logger.d('Navigator.popUntil');
     return Navigator.popUntil(context, predicate);
   }
 }

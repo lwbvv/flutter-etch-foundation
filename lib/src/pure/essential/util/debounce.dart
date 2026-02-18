@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'logger.dart';
+
 class Debounce {
   final Duration delay;
   Timer? _timer;
@@ -8,7 +10,11 @@ class Debounce {
 
   void call(void Function() action) {
     _timer?.cancel();
-    _timer = Timer(delay, action);
+    Logger.v('Debounce: reset (${delay.inMilliseconds}ms)');
+    _timer = Timer(delay, () {
+      Logger.v('Debounce: fired');
+      action();
+    });
   }
 
   void dispose() {

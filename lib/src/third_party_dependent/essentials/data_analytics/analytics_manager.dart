@@ -33,6 +33,7 @@ abstract class DataAnalyticsManager {
     String? screenName,
     Map<String, Object>? parameters,
   }) {
+    Logger.i('Analytics.logScreenView: $screenName');
     return _broadcast(
       (sender) => sender.logScreenView(
         screenClass: screenClass,
@@ -48,6 +49,7 @@ abstract class DataAnalyticsManager {
     required String method,
     Map<String, Object>? parameters,
   }) {
+    Logger.i('Analytics.logShareSuccess: ${contentType.rawValue} / $itemId / $method');
     return _broadcast(
       (sender) => sender.logShare(
         contentType: contentType.rawValue,
@@ -62,6 +64,7 @@ abstract class DataAnalyticsManager {
     required ShareContentType contentType,
     required String itemId,
   }) {
+    Logger.d('Analytics.logShareDismiss: ${contentType.rawValue} / $itemId');
     return _broadcast(
       (sender) => sender.logEvent(
         'share_dismissed',
@@ -71,10 +74,12 @@ abstract class DataAnalyticsManager {
   }
 
   Future<List<void>> resetUserId() {
+    Logger.i('Analytics.resetUserId');
     return _broadcast((sender) => sender.resetUserId());
   }
 
   Future<List<void>> setUserId(String id) {
+    Logger.i('Analytics.setUserId: $id');
     return _broadcast((sender) => sender.setUserId(id));
   }
 
@@ -82,11 +87,13 @@ abstract class DataAnalyticsManager {
     required String name,
     required String value,
   }) {
+    Logger.d('Analytics.setUserProperty: $name = $value');
     return _broadcast((sender) => sender.setUserProperty(name, value));
   }
 
   @protected
   Future<List<void>> logEvent(String name, {Map<String, Object>? parameters}) {
+    Logger.d('Analytics.logEvent: $name${parameters != null ? ' $parameters' : ''}');
     return _broadcast(
       (sender) => sender.logEvent(name, parameters: parameters),
     );

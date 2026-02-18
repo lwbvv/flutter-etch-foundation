@@ -54,6 +54,7 @@ class HttpConnector {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
+    Logger.d('[${target.method.rawValue}] ${target.baseUrl}${target.path}');
     try {
       final dio.Response response = await _connector.request(
         target.baseUrl + target.path,
@@ -75,6 +76,7 @@ class HttpConnector {
         return Result.failure(NoResponseValueError('data가 없어 한 번 확인해 봐'));
       }
 
+      Logger.d('[${target.method.rawValue}] ${target.path} → ${response.statusCode}');
       return Result.ok(response);
     } on NetworkException catch (e) {
       Logger.e('NetworkException: ${e}');
@@ -90,8 +92,11 @@ class HttpConnector {
   Future<Result<Response, NetworkError>> fetch(
     RequestOptions requestOptions,
   ) async {
+    Logger.d('[FETCH] ${requestOptions.method} ${requestOptions.path}');
     try {
-      return Result.ok(await _connector.fetch(requestOptions));
+      final response = await _connector.fetch(requestOptions);
+      Logger.d('[FETCH] ${requestOptions.path} → ${response.statusCode}');
+      return Result.ok(response);
     } on NetworkException catch (e) {
       Logger.e('NetworkException: ${e}');
       return Result.failure(
