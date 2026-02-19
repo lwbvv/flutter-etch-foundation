@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter test:*)",
+      "Bash(echo:*)",
+      "Bash(python3:*)"
+    ]
+  }
+}
